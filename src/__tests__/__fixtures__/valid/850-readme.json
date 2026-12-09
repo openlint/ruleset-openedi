@@ -1,0 +1,112 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Acme purchase order", "version": "1" },
+  "paths": { },
+  "components": {
+    "schemas": {
+      "TS850": {
+        "type": "object",
+        "required": [ "BEG" ],
+        "properties": {
+          "ST": { "$ref": "#/components/schemas/ST" },
+          "BEG": { "$ref": "#/components/schemas/BEG" },
+          "N1Loop": {
+            "type": "array",
+            "maxItems": 200,
+            "items": { "$ref": "#/components/schemas/Loop_N1_850" }
+          },
+          "SE": { "$ref": "#/components/schemas/SE" }
+        },
+        "x-openedi-message-id": "850",
+        "x-openedi-message-standard": "X12",
+        "x-openedi-message-version": "004010"
+      },
+      "ST": {
+        "type": "object",
+        "required": [ "TransactionSetIdentifierCode_01", "TransactionSetControlNumber_02" ],
+        "properties": {
+          "TransactionSetIdentifierCode_01": {
+            "type": "string", "format": "X12_AN", "minLength": 3, "maxLength": 3,
+            "x-openedi-element-id": "143"
+          },
+          "TransactionSetControlNumber_02": {
+            "type": "string", "format": "X12_AN", "minLength": 4, "maxLength": 9,
+            "x-openedi-element-id": "329"
+          }
+        },
+        "x-openedi-segment-id": "ST"
+      },
+      "BEG": {
+        "type": "object",
+        "required": [ "TransactionSetPurposeCode_01", "PurchaseOrderTypeCode_02", "PurchaseOrderNumber_03", "Date_05" ],
+        "properties": {
+          "TransactionSetPurposeCode_01": {
+            "type": "string",
+            "allOf": [ { "$ref": "#/components/schemas/X12_ID_353" } ],
+            "x-openedi-element-id": "353"
+          },
+          "PurchaseOrderTypeCode_02": {
+            "type": "string",
+            "allOf": [ { "$ref": "#/components/schemas/X12_ID_92" } ],
+            "x-openedi-element-id": "92"
+          },
+          "PurchaseOrderNumber_03": {
+            "type": "string", "format": "X12_AN", "minLength": 1, "maxLength": 22,
+            "x-openedi-element-id": "324"
+          },
+          "ReleaseNumber_04": {
+            "type": "string", "format": "X12_AN", "minLength": 1, "maxLength": 30,
+            "x-openedi-element-id": "328"
+          },
+          "Date_05": {
+            "type": "string", "format": "X12_DT", "minLength": 8, "maxLength": 8,
+            "x-openedi-element-id": "373"
+          }
+        },
+        "x-openedi-segment-id": "BEG"
+      },
+      "Loop_N1_850": {
+        "type": "object",
+        "required": [ "N1" ],
+        "properties": {
+          "N1": { "$ref": "#/components/schemas/N1" }
+        },
+        "x-openedi-loop-id": "N1"
+      },
+      "N1": {
+        "type": "object",
+        "required": [ "EntityIdentifierCode_01" ],
+        "properties": {
+          "EntityIdentifierCode_01": {
+            "type": "string",
+            "allOf": [ { "$ref": "#/components/schemas/X12_ID_98" } ],
+            "x-openedi-element-id": "98"
+          },
+          "Name_02": {
+            "type": "string", "format": "X12_AN", "minLength": 1, "maxLength": 60,
+            "x-openedi-element-id": "93"
+          }
+        },
+        "x-openedi-segment-id": "N1"
+      },
+      "SE": {
+        "type": "object",
+        "required": [ "NumberofIncludedSegments_01", "TransactionSetControlNumber_02" ],
+        "properties": {
+          "NumberofIncludedSegments_01": {
+            "type": "string", "format": "X12_N0", "minLength": 1, "maxLength": 10,
+            "x-openedi-element-id": "96"
+          },
+          "TransactionSetControlNumber_02": {
+            "type": "string", "format": "X12_AN", "minLength": 4, "maxLength": 9,
+            "x-openedi-element-id": "329"
+          }
+        },
+        "x-openedi-segment-id": "SE"
+      },
+      "X12_ID_353": { "type": "string", "format": "X12_ID_353", "enum": [ "00", "01", "05" ] },
+      "X12_ID_92": { "type": "string", "format": "X12_ID_92", "enum": [ "NE", "SA" ] },
+      "X12_ID_98": { "type": "string", "format": "X12_ID_98", "enum": [ "BT", "ST", "VN" ] }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Standard written in lower case", "version": "1" },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "TS850": {
+        "type": "object",
+        "properties": {},
+        "x-openedi-message-id": "850",
+        "x-openedi-message-standard": "x12",
+        "x-openedi-message-version": "004010"
+      }
+    }
+  }
+}

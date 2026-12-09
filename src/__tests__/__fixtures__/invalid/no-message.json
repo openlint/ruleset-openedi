@@ -1,0 +1,206 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "837P fragment exercising OpenEDI 3.0.0 extensions",
+  "version": "1"
+ },
+ "paths": {},
+ "components": {
+  "schemas": {
+   "All_NM1_837P": {
+    "type": "object",
+    "required": [
+     "Loop1000A"
+    ],
+    "properties": {
+     "Loop1000A": {
+      "$ref": "#/components/schemas/Loop_1000A_837P"
+     }
+    },
+    "x-openedi-group-type": "AnyOf"
+   },
+   "Loop_1000A_837P": {
+    "type": "object",
+    "properties": {
+     "NM1": {
+      "$ref": "#/components/schemas/NM1_Submitter"
+     }
+    },
+    "x-openedi-loop-id": "1000a",
+    "x-openedi-loop-seq-offset": 1
+   },
+   "NM1_Submitter": {
+    "type": "object",
+    "required": [
+     "EntityIdentifierCode_01"
+    ],
+    "properties": {
+     "EntityIdentifierCode_01": {
+      "type": "string",
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/X12_ID_98_41"
+       }
+      ],
+      "x-openedi-element-id": "98"
+     },
+     "EntityTypeQualifier_02": {
+      "type": "string",
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/X12_ID_1065"
+       }
+      ],
+      "x-openedi-element-id": "1065"
+     },
+     "Name_03": {
+      "type": "string",
+      "format": "X12_AN",
+      "minLength": 1,
+      "maxLength": 60,
+      "x-openedi-element-id": "1035"
+     }
+    },
+    "x-openedi-segment-id": "nm1",
+    "x-openedi-segment-codes": [
+     "A",
+     "B",
+     "C"
+    ],
+    "x-openedi-situational": [
+     "R03"
+    ]
+   },
+   "Loop_2300_837P": {
+    "type": "object",
+    "required": [
+     "CLM"
+    ],
+    "properties": {
+     "CLM": {
+      "$ref": "#/components/schemas/CLM"
+     },
+     "Loop2400": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+       "$ref": "#/components/schemas/Loop_2400_837P"
+      }
+     },
+     "Sender": {
+      "type": "string",
+      "x-openedi-custom": {
+       "source": "context"
+      }
+     },
+     "ServiceLines": {
+      "type": "object",
+      "x-openedi-custom": {
+       "source": "count",
+       "ref": "LX"
+      }
+     }
+    },
+    "x-openedi-loop-id": "2300"
+   },
+   "CLM": {
+    "type": "object",
+    "required": [
+     "ClaimSubmitterIdentifier_01",
+     "MonetaryAmount_02"
+    ],
+    "properties": {
+     "ClaimSubmitterIdentifier_01": {
+      "type": "string",
+      "format": "X12_AN",
+      "minLength": 1,
+      "maxLength": 38
+     },
+     "MonetaryAmount_02": {
+      "type": "number",
+      "format": "X12_DECIMAL",
+      "maxLength": 18,
+      "x-openedi-element-id": "782"
+     },
+     "ReferenceCode_03": {
+      "type": "string",
+      "allOf": [
+       {
+        "$ref": "#/components/schemas/X12_ID_1270"
+       }
+      ],
+      "x-openedi-element-id": "1270",
+      "format": "X12_ID_1270"
+     },
+     "Repeats_04": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "format": "X12_AN",
+       "minLength": 1,
+       "maxLength": 2
+      },
+      "x-openedi-element-id": "1"
+     }
+    },
+    "x-openedi-segment-id": "CLM",
+    "x-openedi-syntax": [
+     "X0304",
+     "P03"
+    ]
+   },
+   "Loop_2400_837P": {
+    "type": "object",
+    "required": [
+     "LX"
+    ],
+    "properties": {
+     "LX": {
+      "$ref": "#/components/schemas/LX"
+     }
+    },
+    "x-openedi-loop-id": "2400",
+    "x-openedi-loop-seq": 0,
+    "x-openedi-loop-seq-offset": 0
+   },
+   "LX": {
+    "type": "object",
+    "required": [
+     "AssignedNumber_01"
+    ],
+    "properties": {
+     "AssignedNumber_01": {
+      "type": "string",
+      "format": "X12_N0",
+      "minLength": 1,
+      "maxLength": 6,
+      "x-openedi-element-id": "554"
+     }
+    },
+    "x-openedi-segment-id": "LX"
+   },
+   "X12_ID_98_41": {
+    "type": "string",
+    "format": "X12_ID_98_41",
+    "enum": [
+     "41"
+    ]
+   },
+   "X12_ID_1065": {
+    "type": "string",
+    "format": "X12_ID_1065",
+    "enum": []
+   },
+   "X12_ID_1270": {
+    "type": "string",
+    "format": "X12_ID_1270"
+   },
+   "Comp": {
+    "type": "object",
+    "properties": {},
+    "x-openedi-composite-id": "c040"
+   }
+  }
+ }
+}

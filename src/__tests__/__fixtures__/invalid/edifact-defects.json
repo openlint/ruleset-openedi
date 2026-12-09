@@ -1,0 +1,8 @@
+{ "openapi": "3.0.1", "info": { "title": "t", "version": "1" }, "paths": {},
+  "components": { "schemas": {
+    "TSORDERS": { "type": "object", "required": ["BGM"], "properties": { "BGM": { "$ref": "#/components/schemas/BGM" } },
+      "x-openedi-message-id": "ORDERS", "x-openedi-message-standard": "EDIFACT", "x-openedi-message-version": "D96A",
+      "x-openedi-rules": [ { "id": "r1", "assert": "1 = 1" } ] },
+    "BGM": { "type": "object", "properties": {
+      "DocumentName_01": { "type": "string", "format": "EDIFACT_DATE", "x-openedi-element-id": "1001" } },
+      "x-openedi-segment-id": "BGM" } } } }

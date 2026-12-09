@@ -1,0 +1,147 @@
+# Where each rule comes from. The standard is the source of truth for the requirement;
+# this ruleset is the executable check. See openlint#40, "Standards as separate Git workstreams".
+standard:
+  name: OpenEDI
+  version: 3.0.0
+  published: 2026-12-09
+  url: https://github.com/EdiNation/OpenEDI-Specification
+  maintainer: EdiFabric (EdiNation)
+  license: MIT
+  notes: >-
+    Clause text is paraphrased and linked, never copied. EDI Spec Library files published by
+    ediFabric carry a separate, restrictive licence and are not used here.
+upstream_ruleset: null   # ediFabric publishes no ruleset; nothing is forked or tracked
+stage: incubating       # incubating -> maintained -> co-owned -> federated (openlint#40)
+rules:
+  openedi-openapi-3-0:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#the-openapi-document
+    level: normative
+  openedi-has-message:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#the-transaction
+    level: normative
+  openedi-message-standard:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#the-transaction
+    level: normative
+  openedi-message-standard-defined:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#the-transaction
+    level: normative
+  openedi-message-version:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#the-transaction
+    level: recommendation
+  openedi-message-id-case:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#case-sensitivity
+    level: normative
+  openedi-structure-by-reference:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#references-between-schemas
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#repeats
+    level: normative
+  openedi-loop-id-case:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#loops
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#case-sensitivity
+    level: normative
+  openedi-loop-has-required:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#loops
+    level: recommendation
+  openedi-loop-seq:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#numbered-loops
+    level: normative
+  openedi-loop-seq-offset:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#numbered-loops
+    level: normative
+  openedi-group-type:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#groups
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#case-sensitivity
+    level: normative
+  openedi-segment-id-case:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#segments
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#case-sensitivity
+    level: normative
+  openedi-composite-id-case:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#composite-data-elements
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#case-sensitivity
+    level: normative
+  openedi-segment-codes:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#telling-segments-apart
+    level: normative
+  openedi-syntax-notes:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#syntax-notes
+    level: normative
+  openedi-situational-notes:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#situational-notes
+    level: normative
+  openedi-element-id:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#data-elements
+    level: normative
+  openedi-element-string:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#data-elements
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#usage-and-repeats
+    level: normative
+  openedi-element-repeat-max:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#segments
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#usage-and-repeats
+    level: recommendation
+  openedi-element-min-length:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#lengths
+    level: recommendation
+  openedi-element-max-length:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#lengths
+    level: recommendation
+  openedi-element-format:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#data-types
+    level: normative
+  openedi-code-element-uses-allof:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#data-types
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#code-lists
+    level: normative
+  openedi-code-list-has-codes:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#code-lists-without-codes
+    level: normative
+  openedi-code-list-not-empty:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#code-lists-without-codes
+    level: normative
+  openedi-rule-id:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#rule-properties
+    level: normative
+  openedi-rule-shape:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#rule-properties
+    level: normative
+  openedi-rule-values:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#rule-properties
+    level: normative
+  openedi-rules-x12-only:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#rules
+    level: recommendation
+  openedi-custom-property:
+    clauses:
+      - https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#custom-json-properties
+    level: normative
