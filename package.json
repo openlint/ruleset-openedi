@@ -16,11 +16,14 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "/dist"
+    "/dist",
+    "generated"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export": "npm run build && node scripts/export.mjs",
+    "check:generated": "npm run build && node scripts/export.mjs --check"
   },
   "dependencies": {
     "@openlint/openlint-core": "0.x",
@@ -34,6 +37,7 @@
     "@stoplight/types": "^13.6.0",
     "@types/node": "^24.0.0",
     "typescript": "^6.0.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "yaml": "^2.9.1"
   }
 }
